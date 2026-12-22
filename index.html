@@ -120,7 +120,7 @@
   .card h3 { margin: 0 0 6px; font-size: 20px; }
   .card p { margin: 0; color: var(--ink-soft); }
 
-  .community { padding: 8px 0 72px; }
+  .community { padding: 8px 0 40px; }
   .community .intro { text-align: center; color: var(--ink-soft); max-width: 560px; margin: -14px auto 28px; }
   .socials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .social {
@@ -142,6 +142,30 @@
   .social svg { width: 28px; height: 28px; }
   .social b { font-size: 18px; }
   .social small { color: var(--ink-soft); font-size: 15px; margin-top: -8px; }
+
+  .partners { padding: 32px 0 72px; }
+  .partners .intro { text-align: center; color: var(--ink-soft); max-width: 560px; margin: -14px auto 28px; }
+  .partner {
+    display: flex; align-items: center; gap: 22px;
+    max-width: 720px; margin: 0 auto; padding: 24px;
+    border-radius: 16px; text-decoration: none; color: var(--ink);
+    background: var(--white); border: 1px solid var(--sand-200);
+    box-shadow: 0 2px 0 var(--sand-200);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .partner:hover { transform: translateY(-2px); border-color: var(--panel-edge); }
+  .partner .badge {
+    width: 64px; height: 64px; border-radius: 50%; flex: none;
+    display: grid; place-items: center;
+    color: #f3c46b;
+    background: linear-gradient(180deg, #3a2b1d, #20170f);
+    border: 2px solid var(--panel-edge);
+  }
+  .partner svg { width: 32px; height: 32px; }
+  .partner b { display: block; font-size: 21px; line-height: 1.25; }
+  .partner small { display: block; color: var(--ink-soft); font-size: 16px; margin-bottom: 8px; }
+  .partner .about { display: block; color: var(--ink-soft); }
+  .partner .visit { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--gold-deep); }
 
   .support {
     padding: 64px 0;
@@ -168,11 +192,18 @@
 
   @media (max-width: 560px) {
     body { font-size: 17px; }
-    nav a { margin-left: 14px; font-size: 16px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 9px; }
+    nav a { margin-left: 0; font-size: 15px; }
     .studio span { display: none; }
     .hero { padding-top: 84px; }
     .strip { grid-auto-columns: 62%; }
     .socials { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .partner { flex-direction: column; text-align: center; gap: 14px; }
+  }
+  @media (max-width: 400px) {
+    header.top .wrap { gap: 8px; }
+    nav { column-gap: 8px; }
+    nav a { font-size: 14px; }
   }
 </style>
 </head>
@@ -187,6 +218,7 @@
     <nav>
       <a href="#game">Game</a>
       <a href="#community">Community</a>
+      <a href="#partners">Partners</a>
       <a href="#support">Support</a>
       <a href="hadith-hunter-legal/privacy-policy">Privacy</a>
     </nav>
@@ -272,6 +304,22 @@
           <small>@hadithhunter</small>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="partners" id="partners">
+    <div class="wrap">
+      <h2>Our Partners</h2>
+      <p class="intro">We're grateful to the people who help bring authentic hadith to our players.</p>
+      <a class="partner" href="https://hadeethenc.com/en/home" target="_blank" rel="noopener">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6.2C10 4.7 7 4 3 4v14.5c4 0 7 .7 9 2.2 2-1.5 5-2.2 9-2.2V4c-4 0-7 .7-9 2.2zM12 6.2v14.5"/></svg></span>
+        <span>
+          <b>HadeethEnc.com</b>
+          <small>Encyclopedia of Translated Prophetic Hadiths</small>
+          <span class="about">Starting with version 1.1, the hadith text and translations in Hadith Hunter come from HadeethEnc.com, shared with their permission.</span>
+          <span class="visit">Visit HadeethEnc.com</span>
+        </span>
+      </a>
     </div>
   </section>
 
